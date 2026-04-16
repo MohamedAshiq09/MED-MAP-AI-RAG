@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c5e46abd7a328eb204323949b482796e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                top: 10px; left: 50px; width: 350px; height: 70px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:14px; padding: 10px">
+    <h4>Medical Desert Analysis</h4>
+    <p>Red zones indicate critical service gaps</p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_c5e46abd7a328eb204323949b482796e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c5e46abd7a328eb204323949b482796e = L.map(
+                "map_c5e46abd7a328eb204323949b482796e",
+                {
+                    center: [5.6037, -0.187],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_30fc0e9be5a57aa86f49a8d7b49434c0 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_30fc0e9be5a57aa86f49a8d7b49434c0.addTo(map_c5e46abd7a328eb204323949b482796e);
+        
+    
+            var marker_843be6f2a8bcf4d9fc466c01ba684ffe = L.marker(
+                [5.6037, -0.187],
+                {
+}
+            ).addTo(map_c5e46abd7a328eb204323949b482796e);
+        
+    
+            var icon_3a06583fd07e8aa1184b389be7e4a7d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_924f4566324ee7d5c9202dad093165f7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_88021fc857ae4d60346c86fa4cb2ee2c = $(`<div id="html_88021fc857ae4d60346c86fa4cb2ee2c" style="width: 100.0%; height: 100.0%;">         <div style="width: 250px">             <h4 style="color:red">⚠️ CRITICAL GAP</h4>             <b>Service:</b> Emergency<br>             <b>Issue:</b> Over 50% of patients refused - severe capacity shortage<br>             <b>Refusal Rate:</b> 80.87%<br>             <b>Total Patients Refused:</b> 15024<br>             <b>Severity Score:</b> 80.9/100<br>         </div>         </div>`)[0];
+                popup_924f4566324ee7d5c9202dad093165f7.setContent(html_88021fc857ae4d60346c86fa4cb2ee2c);
+            
+        
+
+        marker_843be6f2a8bcf4d9fc466c01ba684ffe.bindPopup(popup_924f4566324ee7d5c9202dad093165f7)
+        ;
+
+        
+    
+    
+                marker_843be6f2a8bcf4d9fc466c01ba684ffe.setIcon(icon_3a06583fd07e8aa1184b389be7e4a7d9);
+            
+    
+            var circle_3b311d89b7e6ecad19cb483ff9a3101c = L.circle(
+                [5.6037, -0.187],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4043.274664944292, "stroke": true, "weight": 3}
+            ).addTo(map_c5e46abd7a328eb204323949b482796e);
+        
+    
+        var popup_cb8a5e29582222560bf139f8d6a583bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1fe4b7a4cf95202a2a22b7d3811b44ca = $(`<div id="html_1fe4b7a4cf95202a2a22b7d3811b44ca" style="width: 100.0%; height: 100.0%;">emergency - CRITICAL gap</div>`)[0];
+                popup_cb8a5e29582222560bf139f8d6a583bc.setContent(html_1fe4b7a4cf95202a2a22b7d3811b44ca);
+            
+        
+
+        circle_3b311d89b7e6ecad19cb483ff9a3101c.bindPopup(popup_cb8a5e29582222560bf139f8d6a583bc)
+        ;
+
+        
+    
+    
+            var marker_680990b15337bff5d788008e98bf585f = L.marker(
+                [5.625, -0.185],
+                {
+}
+            ).addTo(map_c5e46abd7a328eb204323949b482796e);
+        
+    
+            var icon_24a3ebfef5673507bb47cf9cd50c6f38 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "exclamation-triangle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c6d7a92363ad492983f44ef4f8306321 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a8167dc1498a1151a333c980179f0d12 = $(`<div id="html_a8167dc1498a1151a333c980179f0d12" style="width: 100.0%; height: 100.0%;">         <div style="width: 250px">             <h4 style="color:orange">⚠️ HIGH GAP</h4>             <b>Service:</b> General Medicine<br>             <b>Issue:</b> High patient refusal rate indicates capacity issues<br>             <b>Refusal Rate:</b> 45.39%<br>             <b>Total Patients Refused:</b> 5814<br>             <b>Severity Score:</b> 45.4/100<br>         </div>         </div>`)[0];
+                popup_c6d7a92363ad492983f44ef4f8306321.setContent(html_a8167dc1498a1151a333c980179f0d12);
+            
+        
+
+        marker_680990b15337bff5d788008e98bf585f.bindPopup(popup_c6d7a92363ad492983f44ef4f8306321)
+        ;
+
+        
+    
+    
+                marker_680990b15337bff5d788008e98bf585f.setIcon(icon_24a3ebfef5673507bb47cf9cd50c6f38);
+            
+    
+            var circle_4128bf6923a036b31a870d1be7e113f8 = L.circle(
+                [5.625, -0.185],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2269.320843091335, "stroke": true, "weight": 3}
+            ).addTo(map_c5e46abd7a328eb204323949b482796e);
+        
+    
+        var popup_09654ff8bd61ec8edb1fa9e994aab6b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e87caf35a96e8124471264f1eb754abe = $(`<div id="html_e87caf35a96e8124471264f1eb754abe" style="width: 100.0%; height: 100.0%;">general_medicine - HIGH gap</div>`)[0];
+                popup_09654ff8bd61ec8edb1fa9e994aab6b2.setContent(html_e87caf35a96e8124471264f1eb754abe);
+            
+        
+
+        circle_4128bf6923a036b31a870d1be7e113f8.bindPopup(popup_09654ff8bd61ec8edb1fa9e994aab6b2)
+        ;
+
+        
+    
+</script>
+</html>

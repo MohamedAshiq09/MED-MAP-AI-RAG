@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_bc8107f124b270daeaf368717cf5ad29 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                top: 10px; left: 50px; width: 400px; height: 90px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:14px; padding: 10px">
+    <h4>MedMap AI - Healthcare Facility Intelligence</h4>
+    <p><span style="color:green">●</span> High Capacity | 
+       <span style="color:yellow">●</span> Medium Capacity | 
+       <span style="color:orange">●</span> Low Capacity | 
+       <span style="color:red">●</span> Critical Gap</p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_bc8107f124b270daeaf368717cf5ad29" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_bc8107f124b270daeaf368717cf5ad29 = L.map(
+                "map_bc8107f124b270daeaf368717cf5ad29",
+                {
+                    center: [5.6037, -0.187],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_18c6db4cd7ccb888fa1c3c99a4942cfe = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_18c6db4cd7ccb888fa1c3c99a4942cfe.addTo(map_bc8107f124b270daeaf368717cf5ad29);
+        
+    
+            var feature_group_88b9ad20cc5ed48a0ddbea55723f95f8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_08a2ad411e5993a3f5395c411ac7c470 = L.circleMarker(
+                [5.608, -0.188],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "yellow", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_88b9ad20cc5ed48a0ddbea55723f95f8);
+        
+    
+        var popup_9a2f7d810471c851d714dc61e8f66c93 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_71fbaa33d30e9c002871fcf048494dbd = $(`<div id="html_71fbaa33d30e9c002871fcf048494dbd" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Icu Service</h4>                 <b>Week 1, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:yellow">MODERATE</span><br>                 <b>Available Beds:</b> 22<br>                 <b>Patients Requested:</b> 31<br>                 <b>Patients Admitted:</b> 22<br>                 <b>Patients Refused:</b> 9<br>                 <b>Refusal Rate:</b> 29.0%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 84%<br>                 <b>Staff Morale:</b> 91%<br>                 <b>Events:</b> flu<br>             </div>             </div>`)[0];
+                popup_9a2f7d810471c851d714dc61e8f66c93.setContent(html_71fbaa33d30e9c002871fcf048494dbd);
+            
+        
+
+        circle_marker_08a2ad411e5993a3f5395c411ac7c470.bindPopup(popup_9a2f7d810471c851d714dc61e8f66c93)
+        ;
+
+        
+    
+    
+            var circle_marker_f918163b3d4b08200b998118c0d5959d = L.circleMarker(
+                [5.618, -0.198],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_88b9ad20cc5ed48a0ddbea55723f95f8);
+        
+    
+        var popup_427030fd97ec80e7b1ad67cb540cf545 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_414b286a2bbe0564329124c9031375b4 = $(`<div id="html_414b286a2bbe0564329124c9031375b4" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Icu Service</h4>                 <b>Week 2, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:green">GOOD</span><br>                 <b>Available Beds:</b> 16<br>                 <b>Patients Requested:</b> 7<br>                 <b>Patients Admitted:</b> 7<br>                 <b>Patients Refused:</b> 0<br>                 <b>Refusal Rate:</b> 0.0%<br>                 <b>Capacity Utilization:</b> 43.8%<br><br>                                  <b>Patient Satisfaction:</b> 79%<br>                 <b>Staff Morale:</b> 85%<br>                 <b>Events:</b> donation<br>             </div>             </div>`)[0];
+                popup_427030fd97ec80e7b1ad67cb540cf545.setContent(html_414b286a2bbe0564329124c9031375b4);
+            
+        
+
+        circle_marker_f918163b3d4b08200b998118c0d5959d.bindPopup(popup_427030fd97ec80e7b1ad67cb540cf545)
+        ;
+
+        
+    
+    
+            var circle_marker_d5fddb78b4de6af259718ac2ff1b2415 = L.circleMarker(
+                [5.598, -0.178],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_88b9ad20cc5ed48a0ddbea55723f95f8);
+        
+    
+        var popup_73713ea7f43757d5e117b41b64797272 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_afdf4a4a1a672f73f7a40539deb82aac = $(`<div id="html_afdf4a4a1a672f73f7a40539deb82aac" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Icu Service</h4>                 <b>Week 3, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:green">GOOD</span><br>                 <b>Available Beds:</b> 20<br>                 <b>Patients Requested:</b> 21<br>                 <b>Patients Admitted:</b> 20<br>                 <b>Patients Refused:</b> 1<br>                 <b>Refusal Rate:</b> 4.8%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 82%<br>                 <b>Staff Morale:</b> 89%<br>                 <b>Events:</b> none<br>             </div>             </div>`)[0];
+                popup_73713ea7f43757d5e117b41b64797272.setContent(html_afdf4a4a1a672f73f7a40539deb82aac);
+            
+        
+
+        circle_marker_d5fddb78b4de6af259718ac2ff1b2415.bindPopup(popup_73713ea7f43757d5e117b41b64797272)
+        ;
+
+        
+    
+    
+            feature_group_88b9ad20cc5ed48a0ddbea55723f95f8.addTo(map_bc8107f124b270daeaf368717cf5ad29);
+        
+    
+            var feature_group_8a068d63e8ac2baa2c5e66818bdd4fad = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_f98b0905bb8094fff95794d40b4e81f1 = L.circleMarker(
+                [5.6037, -0.187],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8a068d63e8ac2baa2c5e66818bdd4fad);
+        
+    
+        var popup_1c270d0f399d0a4f6b954d7d410560a6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0476309e938b2991e98bd017a3f3f269 = $(`<div id="html_0476309e938b2991e98bd017a3f3f269" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Emergency Service</h4>                 <b>Week 1, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 32<br>                 <b>Patients Requested:</b> 76<br>                 <b>Patients Admitted:</b> 32<br>                 <b>Patients Refused:</b> 44<br>                 <b>Refusal Rate:</b> 57.9%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 67%<br>                 <b>Staff Morale:</b> 70%<br>                 <b>Events:</b> none<br>             </div>             </div>`)[0];
+                popup_1c270d0f399d0a4f6b954d7d410560a6.setContent(html_0476309e938b2991e98bd017a3f3f269);
+            
+        
+
+        circle_marker_f98b0905bb8094fff95794d40b4e81f1.bindPopup(popup_1c270d0f399d0a4f6b954d7d410560a6)
+        ;
+
+        
+    
+    
+            var circle_marker_c80d17e360b9e36eaded71734ec3b9c5 = L.circleMarker(
+                [5.6137, -0.197],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8a068d63e8ac2baa2c5e66818bdd4fad);
+        
+    
+        var popup_9f7066ed7e55fdf10e6ec0a31061a40e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_44f0260271e9d2e408427a66651da463 = $(`<div id="html_44f0260271e9d2e408427a66651da463" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Emergency Service</h4>                 <b>Week 2, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 28<br>                 <b>Patients Requested:</b> 169<br>                 <b>Patients Admitted:</b> 28<br>                 <b>Patients Refused:</b> 141<br>                 <b>Refusal Rate:</b> 83.4%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 75%<br>                 <b>Staff Morale:</b> 64%<br>                 <b>Events:</b> none<br>             </div>             </div>`)[0];
+                popup_9f7066ed7e55fdf10e6ec0a31061a40e.setContent(html_44f0260271e9d2e408427a66651da463);
+            
+        
+
+        circle_marker_c80d17e360b9e36eaded71734ec3b9c5.bindPopup(popup_9f7066ed7e55fdf10e6ec0a31061a40e)
+        ;
+
+        
+    
+    
+            var circle_marker_c51910bb8accdb22f467770577ef1187 = L.circleMarker(
+                [5.5937, -0.177],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8a068d63e8ac2baa2c5e66818bdd4fad);
+        
+    
+        var popup_91b402021162f8dfc7499a08896fa793 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6d85b5a68443bcdd53b862f5b021b761 = $(`<div id="html_6d85b5a68443bcdd53b862f5b021b761" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Emergency Service</h4>                 <b>Week 3, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 32<br>                 <b>Patients Requested:</b> 177<br>                 <b>Patients Admitted:</b> 32<br>                 <b>Patients Refused:</b> 145<br>                 <b>Refusal Rate:</b> 81.9%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 73%<br>                 <b>Staff Morale:</b> 58%<br>                 <b>Events:</b> flu<br>             </div>             </div>`)[0];
+                popup_91b402021162f8dfc7499a08896fa793.setContent(html_6d85b5a68443bcdd53b862f5b021b761);
+            
+        
+
+        circle_marker_c51910bb8accdb22f467770577ef1187.bindPopup(popup_91b402021162f8dfc7499a08896fa793)
+        ;
+
+        
+    
+    
+            var circle_marker_5354e135864038ca0bda7e8b7c189df2 = L.circleMarker(
+                [5.6237, -0.207],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8a068d63e8ac2baa2c5e66818bdd4fad);
+        
+    
+        var popup_4ff46a8ab96357cf8f58c7c5fed0c011 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a0c8709858a91bf2d30ad787151267f0 = $(`<div id="html_a0c8709858a91bf2d30ad787151267f0" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Emergency Service</h4>                 <b>Week 4, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 32<br>                 <b>Patients Requested:</b> 157<br>                 <b>Patients Admitted:</b> 32<br>                 <b>Patients Refused:</b> 125<br>                 <b>Refusal Rate:</b> 79.6%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 83%<br>                 <b>Staff Morale:</b> 75%<br>                 <b>Events:</b> none<br>             </div>             </div>`)[0];
+                popup_4ff46a8ab96357cf8f58c7c5fed0c011.setContent(html_a0c8709858a91bf2d30ad787151267f0);
+            
+        
+
+        circle_marker_5354e135864038ca0bda7e8b7c189df2.bindPopup(popup_4ff46a8ab96357cf8f58c7c5fed0c011)
+        ;
+
+        
+    
+    
+            feature_group_8a068d63e8ac2baa2c5e66818bdd4fad.addTo(map_bc8107f124b270daeaf368717cf5ad29);
+        
+    
+            var feature_group_17c9000910e5343b7f3d13d8786fe6c2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_07c3d0eb4619b1374a1beba8838af88e = L.circleMarker(
+                [5.605, -0.185],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_17c9000910e5343b7f3d13d8786fe6c2);
+        
+    
+        var popup_5974cce295ff5f3a4963709f01898ac5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_97f27e426762f712d9d19dd4ef3a30f4 = $(`<div id="html_97f27e426762f712d9d19dd4ef3a30f4" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>General Medicine Service</h4>                 <b>Week 1, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 37<br>                 <b>Patients Requested:</b> 201<br>                 <b>Patients Admitted:</b> 37<br>                 <b>Patients Refused:</b> 164<br>                 <b>Refusal Rate:</b> 81.6%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 97%<br>                 <b>Staff Morale:</b> 43%<br>                 <b>Events:</b> flu<br>             </div>             </div>`)[0];
+                popup_5974cce295ff5f3a4963709f01898ac5.setContent(html_97f27e426762f712d9d19dd4ef3a30f4);
+            
+        
+
+        circle_marker_07c3d0eb4619b1374a1beba8838af88e.bindPopup(popup_5974cce295ff5f3a4963709f01898ac5)
+        ;
+
+        
+    
+    
+            var circle_marker_bb5fb08d6b3771e7a039af6f6cac9be2 = L.circleMarker(
+                [5.615, -0.195],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_17c9000910e5343b7f3d13d8786fe6c2);
+        
+    
+        var popup_2b36a82384c7e19b48fa0c2f6eafa81c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8094fdefb9cc6fb3c1d9ae4bcae2d6da = $(`<div id="html_8094fdefb9cc6fb3c1d9ae4bcae2d6da" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>General Medicine Service</h4>                 <b>Week 2, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 43<br>                 <b>Patients Requested:</b> 183<br>                 <b>Patients Admitted:</b> 43<br>                 <b>Patients Refused:</b> 140<br>                 <b>Refusal Rate:</b> 76.5%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 73%<br>                 <b>Staff Morale:</b> 93%<br>                 <b>Events:</b> flu<br>             </div>             </div>`)[0];
+                popup_2b36a82384c7e19b48fa0c2f6eafa81c.setContent(html_8094fdefb9cc6fb3c1d9ae4bcae2d6da);
+            
+        
+
+        circle_marker_bb5fb08d6b3771e7a039af6f6cac9be2.bindPopup(popup_2b36a82384c7e19b48fa0c2f6eafa81c)
+        ;
+
+        
+    
+    
+            var circle_marker_58ce66e7769f549fb8a2261bc811fa4e = L.circleMarker(
+                [5.595, -0.175],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_17c9000910e5343b7f3d13d8786fe6c2);
+        
+    
+        var popup_aadb210b87777826366c642048ca9539 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_48060bc4b10828a04399e2b083102679 = $(`<div id="html_48060bc4b10828a04399e2b083102679" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>General Medicine Service</h4>                 <b>Week 3, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:orange">HIGH LOAD</span><br>                 <b>Available Beds:</b> 37<br>                 <b>Patients Requested:</b> 58<br>                 <b>Patients Admitted:</b> 37<br>                 <b>Patients Refused:</b> 21<br>                 <b>Refusal Rate:</b> 36.2%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 95%<br>                 <b>Staff Morale:</b> 63%<br>                 <b>Events:</b> none<br>             </div>             </div>`)[0];
+                popup_aadb210b87777826366c642048ca9539.setContent(html_48060bc4b10828a04399e2b083102679);
+            
+        
+
+        circle_marker_58ce66e7769f549fb8a2261bc811fa4e.bindPopup(popup_aadb210b87777826366c642048ca9539)
+        ;
+
+        
+    
+    
+            var circle_marker_d6932102dba044efcff6c3c825457331 = L.circleMarker(
+                [5.625, -0.205],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_17c9000910e5343b7f3d13d8786fe6c2);
+        
+    
+        var popup_7373778c26ef86eb282bef5aae525f34 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bd862fdc317ba2df8ce39c7a9149bc90 = $(`<div id="html_bd862fdc317ba2df8ce39c7a9149bc90" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>General Medicine Service</h4>                 <b>Week 4, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 43<br>                 <b>Patients Requested:</b> 152<br>                 <b>Patients Admitted:</b> 43<br>                 <b>Patients Refused:</b> 109<br>                 <b>Refusal Rate:</b> 71.7%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 67%<br>                 <b>Staff Morale:</b> 66%<br>                 <b>Events:</b> flu<br>             </div>             </div>`)[0];
+                popup_7373778c26ef86eb282bef5aae525f34.setContent(html_bd862fdc317ba2df8ce39c7a9149bc90);
+            
+        
+
+        circle_marker_d6932102dba044efcff6c3c825457331.bindPopup(popup_7373778c26ef86eb282bef5aae525f34)
+        ;
+
+        
+    
+    
+            var circle_marker_4e2dc337e665b5afc1a7b8b8ad2e9a09 = L.circleMarker(
+                [5.635, -0.215],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_17c9000910e5343b7f3d13d8786fe6c2);
+        
+    
+        var popup_6a131f09b9b5cfa83ceaeee1861406d8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0698fa291fabdcaa2f7838b65ce5c006 = $(`<div id="html_0698fa291fabdcaa2f7838b65ce5c006" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>General Medicine Service</h4>                 <b>Week 5, Month 2</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 40<br>                 <b>Patients Requested:</b> 103<br>                 <b>Patients Admitted:</b> 40<br>                 <b>Patients Refused:</b> 63<br>                 <b>Refusal Rate:</b> 61.2%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 73%<br>                 <b>Staff Morale:</b> 52%<br>                 <b>Events:</b> none<br>             </div>             </div>`)[0];
+                popup_6a131f09b9b5cfa83ceaeee1861406d8.setContent(html_0698fa291fabdcaa2f7838b65ce5c006);
+            
+        
+
+        circle_marker_4e2dc337e665b5afc1a7b8b8ad2e9a09.bindPopup(popup_6a131f09b9b5cfa83ceaeee1861406d8)
+        ;
+
+        
+    
+    
+            feature_group_17c9000910e5343b7f3d13d8786fe6c2.addTo(map_bc8107f124b270daeaf368717cf5ad29);
+        
+    
+            var feature_group_abf8d2ecc759ac5d40316f184d770484 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_0bab4e7b12357343e8f6be021923d298 = L.circleMarker(
+                [5.61, -0.19],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_abf8d2ecc759ac5d40316f184d770484);
+        
+    
+        var popup_215de673c937d93752a2db92032e0292 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5752582037677eed476aa8e31ccb3a98 = $(`<div id="html_5752582037677eed476aa8e31ccb3a98" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Surgery Service</h4>                 <b>Week 1, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 45<br>                 <b>Patients Requested:</b> 130<br>                 <b>Patients Admitted:</b> 45<br>                 <b>Patients Refused:</b> 85<br>                 <b>Refusal Rate:</b> 65.4%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 83%<br>                 <b>Staff Morale:</b> 78%<br>                 <b>Events:</b> flu<br>             </div>             </div>`)[0];
+                popup_215de673c937d93752a2db92032e0292.setContent(html_5752582037677eed476aa8e31ccb3a98);
+            
+        
+
+        circle_marker_0bab4e7b12357343e8f6be021923d298.bindPopup(popup_215de673c937d93752a2db92032e0292)
+        ;
+
+        
+    
+    
+            var circle_marker_5f83382fc85adf41aa63e297618afac2 = L.circleMarker(
+                [5.6, -0.18],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_abf8d2ecc759ac5d40316f184d770484);
+        
+    
+        var popup_203287cc6c4489f458c000e8ea0cbddd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3444aafc4079d5737b7a5f92fcaff40e = $(`<div id="html_3444aafc4079d5737b7a5f92fcaff40e" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Surgery Service</h4>                 <b>Week 2, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:green">GOOD</span><br>                 <b>Available Beds:</b> 40<br>                 <b>Patients Requested:</b> 26<br>                 <b>Patients Admitted:</b> 26<br>                 <b>Patients Refused:</b> 0<br>                 <b>Refusal Rate:</b> 0.0%<br>                 <b>Capacity Utilization:</b> 65.0%<br><br>                                  <b>Patient Satisfaction:</b> 96%<br>                 <b>Staff Morale:</b> 56%<br>                 <b>Events:</b> none<br>             </div>             </div>`)[0];
+                popup_203287cc6c4489f458c000e8ea0cbddd.setContent(html_3444aafc4079d5737b7a5f92fcaff40e);
+            
+        
+
+        circle_marker_5f83382fc85adf41aa63e297618afac2.bindPopup(popup_203287cc6c4489f458c000e8ea0cbddd)
+        ;
+
+        
+    
+    
+            var circle_marker_461b28d8c18eb52730883dff93ac14a6 = L.circleMarker(
+                [5.62, -0.2],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_abf8d2ecc759ac5d40316f184d770484);
+        
+    
+        var popup_9a17d053bf59b11c0d50c9509144c782 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_16863b39c71ab3db0eeefd9bf95bb78c = $(`<div id="html_16863b39c71ab3db0eeefd9bf95bb78c" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px">                 <h4>Surgery Service</h4>                 <b>Week 3, Month 1</b><br><br>                                  <b>Status:</b> <span style="color:red">CRITICAL</span><br>                 <b>Available Beds:</b> 27<br>                 <b>Patients Requested:</b> 66<br>                 <b>Patients Admitted:</b> 27<br>                 <b>Patients Refused:</b> 39<br>                 <b>Refusal Rate:</b> 59.1%<br>                 <b>Capacity Utilization:</b> 100.0%<br><br>                                  <b>Patient Satisfaction:</b> 63%<br>                 <b>Staff Morale:</b> 72%<br>                 <b>Events:</b> flu<br>             </div>             </div>`)[0];
+                popup_9a17d053bf59b11c0d50c9509144c782.setContent(html_16863b39c71ab3db0eeefd9bf95bb78c);
+            
+        
+
+        circle_marker_461b28d8c18eb52730883dff93ac14a6.bindPopup(popup_9a17d053bf59b11c0d50c9509144c782)
+        ;
+
+        
+    
+    
+            feature_group_abf8d2ecc759ac5d40316f184d770484.addTo(map_bc8107f124b270daeaf368717cf5ad29);
+        
+    
+            var heat_map_1432e41b88e906732c2118f307c5c313 = L.heatLayer(
+                [[5.608, -0.188, 0.9], [5.618, -0.198, 0.0], [5.598, -0.178, 0.1], [5.6037, -0.187, 4.4], [5.6137, -0.197, 14.1], [5.5937, -0.177, 14.5], [5.6237, -0.207, 12.5], [5.605, -0.185, 16.4], [5.615, -0.195, 14.0], [5.595, -0.175, 2.1], [5.625, -0.205, 10.9], [5.635, -0.215, 6.3], [5.61, -0.19, 8.5], [5.6, -0.18, 0.0], [5.62, -0.2, 3.9]],
+                {
+  "minOpacity": 0.3,
+  "maxZoom": 18,
+  "radius": 15,
+  "blur": 20,
+  "gradient": {
+  0.4: "blue",
+  0.6: "yellow",
+  0.8: "orange",
+  1.0: "red",
+},
+}
+            );
+        
+    
+            heat_map_1432e41b88e906732c2118f307c5c313.addTo(map_bc8107f124b270daeaf368717cf5ad29);
+        
+    
+            var layer_control_246d47af5206561e35c6ab3b58317647_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_18c6db4cd7ccb888fa1c3c99a4942cfe,
+                },
+                overlays :  {
+                    "Icu" : feature_group_88b9ad20cc5ed48a0ddbea55723f95f8,
+                    "Emergency" : feature_group_8a068d63e8ac2baa2c5e66818bdd4fad,
+                    "General Medicine" : feature_group_17c9000910e5343b7f3d13d8786fe6c2,
+                    "Surgery" : feature_group_abf8d2ecc759ac5d40316f184d770484,
+                    "Patient Refusal Heatmap" : heat_map_1432e41b88e906732c2118f307c5c313,
+                },
+            };
+            let layer_control_246d47af5206561e35c6ab3b58317647 = L.control.layers(
+                layer_control_246d47af5206561e35c6ab3b58317647_layers.base_layers,
+                layer_control_246d47af5206561e35c6ab3b58317647_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_bc8107f124b270daeaf368717cf5ad29);
+
+        
+</script>
+</html>
